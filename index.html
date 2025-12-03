@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="fizzy tech.png" type="image/png">
+    <title>Welcome to Fizzy Tech 256</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a, #121212);
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            overflow: hidden;
+        }
+        
+        .welcome-container {
+            max-width: 800px;
+            padding: 40px;
+            background-color: rgba(30, 30, 30, 0.8);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1.5s ease-in-out;
+            border: 1px solid rgba(100, 149, 237, 0.2);
+        }
+        
+        .logo {
+            width: 140px;
+            margin-bottom: 25px;
+            filter: brightness(0) invert(1);
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin: 0 0 20px 0;
+            font-weight: 700;
+            background: linear-gradient(90deg, #4a90e2, #0077ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(74, 144, 226, 0.3);
+        }
+        
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 35px;
+            line-height: 1.6;
+            color: #cccccc;
+        }
+        
+        .enter-btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, #0077ff, #4a90e2);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 119, 255, 0.3);
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .enter-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 119, 255, 0.4);
+        }
+        
+        .enter-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .enter-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        
+        .enter-btn:hover::after {
+            transform: translateX(100%);
+        }
+        
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            background: rgba(100, 149, 237, 0.6);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .blue-glows {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+        
+        .blue-glow {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.15;
+        }
+        
+        .glow-1 {
+            width: 400px;
+            height: 400px;
+            background: #0077ff;
+            top: -200px;
+            left: -200px;
+        }
+        
+        .glow-2 {
+            width: 600px;
+            height: 600px;
+            background: #4a90e2;
+            bottom: -300px;
+            right: -300px;
+        }
+    @media (max-width: 900px) {
+        .welcome-container {
+            max-width: 95vw;
+            padding: 20px;
+        }
+        h1 {
+            font-size: 2.1rem;
+        }
+        p {
+            font-size: 1rem;
+        }
+        .logo {
+            width: 100px;
+            margin-bottom: 18px;
+        }
+        .enter-btn {
+            padding: 12px 30px;
+            font-size: 1rem;
+        }
+    }
+    @media (max-width: 600px) {
+        .welcome-container {
+            padding: 10px;
+            border-radius: 8px;
+        }
+        h1 {
+            font-size: 1.3rem;
+        }
+        p {
+            font-size: 0.9rem;
+        }
+        .logo {
+            width: 70px;
+        }
+        .enter-btn {
+            padding: 10px 18px;
+            font-size: 0.95rem;
+        }
+        .blue-glow {
+            width: 200px !important;
+            height: 200px !important;
+        }
+    }
+    </style>
+</head>
+<body>
+    <div class="blue-glows">
+        <div class="blue-glow glow-1"></div>
+        <div class="blue-glow glow-2"></div>
+    </div>
+    
+    <div class="particles">
+        <!-- Particles will be added by JavaScript -->
+    </div>
+    
+    <div class="welcome-container">
+        <!-- Replace with your actual logo -->
+        <img src="fizzy tech.png" alt="Fizzy Tech 256 Logo" class="logo">
+        <h1>Welcome to Fizzy Tech 256</h1>
+        <p>Cutting-edge technology solutions with precision and innovation.<br>Experience the future of digital transformation.</p>
+        <button class="enter-btn" onclick="enterSite()">ENTER SITE</button>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                // Random size between 2px and 6px
+                const size = Math.random() * 4 + 2;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                
+                // Random position
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.top = `${Math.random() * 100 + 100}%`;
+                
+                // Random animation duration between 10s and 20s
+                particle.style.animationDuration = `${Math.random() * 10 + 10}s`;
+                
+                // Random delay
+                particle.style.animationDelay = `${Math.random() * 5}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        // Enter site function
+        function enterSite() {
+            // Add your transition effect here
+            document.querySelector('.welcome-container').style.animation = 'fadeIn 0.5s ease-in-out reverse';
+            
+            // Redirect after animation completes
+            setTimeout(() => {
+                window.location.href = "apps.html"; // Change to your main site URL
+            }, 500);
+        }
+        
+        // Initialize particles when page loads
+        window.onload = createParticles;
+    </script>
+</body>
+</html>
